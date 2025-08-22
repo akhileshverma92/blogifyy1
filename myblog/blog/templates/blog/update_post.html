@@ -1,0 +1,64 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8f9fa;
+        margin: 0;
+        padding: 0;
+    }
+    .update-container {
+        max-width: 500px;
+        margin: 60px auto;
+        padding: 25px 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .update-container h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .update-container form p {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+    .update-container input,
+    .update-container textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    .update-container input:focus,
+    .update-container textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+    .update-container button {
+        width: 100%;
+        padding: 10px;
+        background: #28a745; /* Green for update */
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.3s ease-in-out;
+    }
+    .update-container button:hover {
+        background: #218838;
+    }
+</style>
+
+<div class="update-container">
+    <h2>Update Post</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+</div>

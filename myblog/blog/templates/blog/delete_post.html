@@ -1,0 +1,57 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8f9fa;
+        margin: 0;
+        padding: 0;
+    }
+    .delete-container {
+        max-width: 500px;
+        margin: 100px auto;
+        padding: 25px 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .delete-container h2 {
+        margin-bottom: 20px;
+        color: #dc3545; /* red for delete */
+    }
+    .delete-container p {
+        margin-bottom: 25px;
+    }
+    .delete-container form button {
+        padding: 10px 20px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-right: 10px;
+        transition: background 0.3s ease-in-out;
+    }
+    .delete-container form button:hover {
+        background: #b02a37;
+    }
+    .delete-container a {
+        text-decoration: none;
+        color: #6c757d;
+        font-size: 16px;
+    }
+    .delete-container a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="delete-container">
+    <h2>Delete Post</h2>
+    <p>Are you sure you want to delete the post: "<strong>{{ post.title }}</strong>"?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'home' %}">Cancel</a>
+    </form>
+</div>
